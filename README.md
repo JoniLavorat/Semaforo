@@ -2,6 +2,15 @@
 
 Simulação de um semáforo em terminal, escrita em C. O programa alterna continuamente entre verde, amarelo e vermelho, exibindo uma contagem regressiva com códigos de escape ANSI.
 
+## Estrutura
+
+```text
+.
+├── c/
+│   └── semaforo.c
+└── README.md
+```
+
 ## Ciclo
 
 | Estado | Duração |
@@ -30,14 +39,14 @@ O programa utiliza `unistd.h` e `sleep()`, disponíveis em ambientes POSIX, como
 Com GCC:
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic semaforo.c -o semaforo
+gcc -std=c11 -Wall -Wextra -Wpedantic c/semaforo.c -o semaforo
 ./semaforo
 ```
 
 Com Clang:
 
 ```bash
-clang -std=c11 -Wall -Wextra -Wpedantic semaforo.c -o semaforo
+clang -std=c11 -Wall -Wextra -Wpedantic c/semaforo.c -o semaforo
 ./semaforo
 ```
 
@@ -45,21 +54,7 @@ Para interromper, pressione `Ctrl+C`.
 
 ## Personalizar os tempos
 
-No final de `semaforo.c`, altere os segundos passados às chamadas de `estadoSemaforo()`:
-
-```c
-estadoSemaforo("\\033[32mVERDE\\033[0m", 10);
-estadoSemaforo("\\033[33mAMARELO\\033[0m", 2);
-estadoSemaforo("\\033[31mVERMELHO\\033[0m", 10);
-```
-
-## Arquivos
-
-```text
-.
-├── semaforo.c
-└── README.md
-```
+No arquivo `c/semaforo.c`, altere os segundos passados às chamadas de `estadoSemaforo()`.
 
 ## Autor
 
